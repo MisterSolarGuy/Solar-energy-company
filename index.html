@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mister Solar Guy | Premium Solar Solutions</title>
+    <style>
+        /* --- CORE DESIGN SYSTEM VARIABLES (DARK/ORANGE/YELLOW) --- */
+        :root {
+            --bg-deep: #0b0c10;
+            --bg-card: #1f2833;
+            --accent-orange: #ff6f00;
+            --accent-yellow: #ffb300;
+            --text-light: #f5f5f5;
+            --text-gray: #a0aec0;
+            --text-muted: #cbd5e0;
+        }
+
+        /* --- GLOBAL RESETS & ARCHITECTURE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- STICKY HEADER & MENU --- */
+        .site-header {
+            background: rgba(11, 12, 16, 0.95);
+            border-bottom: 3px solid var(--accent-orange);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 55px;
+            display: block;
+            filter: drop-shadow(0 0 8px rgba(255, 111, 0, 0.2));
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            padding: 10px 5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-yellow);
+        }
+
+        .btn-header {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));
+            color: var(--bg-deep) !important;
+            padding: 12px 24px !important;
+            border-radius: 4px;
+            font-weight: 800 !important;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s !important;
+        }
+
+        .btn-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 179, 0, 0.5);
+        }
+
+        /* --- HERO SECTION --- */
+        .solar-hero {
+            position: relative;
+            height: 85vh;
+            min-height: 600px;
+            background: url('https://imageio.forbes.com/specials-images/imageserve/662a3ead0e4213ad236979fe/0x0.jpg?format=jpg&amp;crop=1875,1055,x0,y94,safe&amp;height=600&amp;width=1200&amp;fit=bounds') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+        }
+
+        .solar-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, 
+                rgba(11, 12, 16, 0.95) 35%, 
+                rgba(31, 40, 51, 0.6) 70%, 
+                rgba(11, 12, 16, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+        }
+
+        .hero-tag {
+            color: var(--accent-yellow);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+            line-height: 1.1;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(to right, var(--accent-orange), var(--accent-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 20px;
+        }
+
+        .hero-btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary-solar {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));
+            color: var(--bg-deep);
+            text-decoration: none;
+            padding: 18px 35px;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-secondary-solar {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 18px 35px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .btn-primary-solar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 179, 0, 0.5);
+        }
+
+        .btn-secondary-solar:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-yellow);
+        }
+
+        .hero-location-text {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* --- ABOUT US SECTION --- */
+        .solar-about-section {
+            padding: 120px 0;
+            background-color: var(--bg-deep);
+            position: relative;
+        }
+
+        .about-flex-layout {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+
+        .about-graphic-side {
+            flex: 1;
+            min-width: 320px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 480px;
+        }
+
+        .main-about-img {
+            width: 100%;
+            max-width: 440px;
+            height: auto;
+            object-fit: contain;
+            position: relative;
+            z-index: 3;
+            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .animated-bg-layer {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            border-radius: 8px;
+            z-index: 1;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .orange-glow {
+            border: 3px solid var(--accent-orange);
+            top: 20px;
+            left: 20px;
+            animation: floating-orange 6s ease-in-out infinite;
+        }
+
+        .yellow-glow {
+            border: 3px solid var(--accent-yellow);
+            bottom: 20px;
+            right: 20px;
+            animation: floating-yellow 6s ease-in-out infinite 1s;
+        }
+
+        .about-graphic-side:hover .main-about-img { transform: scale(1.03) translateY(-5px); }
+        .about-graphic-side:hover .orange-glow { transform: translate(-15px, -15px) rotate(-1deg); }
+        .about-graphic-side:hover .yellow-glow { transform: translate(15px, 15px) rotate(1deg); }
+
+        .about-text-side { flex: 1.2; min-width: 320px; }
+        .about-section-tag { color: var(--accent-yellow); text-transform: uppercase; letter-spacing: 3px; font-weight: 800; font-size: 0.85rem; display: block; margin-bottom: 12px; }
+        .about-main-title { font-size: 2.8rem; color: var(--text-light); font-weight: 900; text-transform: uppercase; line-height: 1.2; margin-bottom: 25px; }
+        .about-main-title span { color: var(--accent-orange); }
+        .about-paragraph-lead { font-size: 1.2rem; color: #e2e8f0; line-height: 1.7; margin-bottom: 20px; font-weight: 600; }
+        .about-paragraph-body { font-size: 1rem; color: var(--text-gray); line-height: 1.8; margin-bottom: 35px; }
+
+        .about-benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 45px; }
+        .benefit-micro-card { background: var(--bg-card); padding: 25px; border-radius: 4px; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: transform 0.3s ease; }
+        .benefit-micro-card:hover { transform: translateY(-5px); }
+        
+        .card-glow-edge { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent-orange), var(--accent-yellow)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+        .benefit-micro-card:hover .card-glow-edge { transform: scaleX(1); }
+        .benefit-micro-card h4 { color: var(--text-light); text-transform: uppercase; font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; }
+        .benefit-micro-card p { color: var(--text-gray); font-size: 0.9rem; line-height: 1.6; margin: 0; }
+
+        .about-cta-action { display: inline-block; padding: 15px 35px; border: 2px solid var(--accent-orange); color: var(--text-light); text-decoration: none; text-transform: uppercase; font-weight: 700; border-radius: 4px; letter-spacing: 1px; transition: all 0.3s ease; }
+        .about-cta-action:hover { background: var(--accent-orange); color: var(--bg-deep); box-shadow: 0 10px 20px rgba(255, 111, 0, 0.3); }
+
+        /* --- SERVICES SECTION --- */
+        .solar-services-section { padding: 120px 0; background-color: var(--bg-card); position: relative; }
+        .services-headline-panel { text-align: center; margin-bottom: 75px; }
+        .services-mini-tag { color: var(--accent-yellow); text-transform: uppercase; letter-spacing: 3px; font-weight: 800; font-size: 0.85rem; display: block; }
+        .services-main-title { font-size: 2.8rem; color: var(--text-light); font-weight: 900; text-transform: uppercase; margin-top: 10px; }
+        .services-main-title span { color: var(--accent-orange); }
+        .services-sub-lead { color: var(--text-gray); max-width: 650px; margin: 20px auto 0; font-size: 1.05rem; line-height: 1.7; }
+
+        .services-interactive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; }
+        .solar-service-card { background-color: var(--bg-deep); padding: 50px 35px 40px; border-radius: 6px; position: relative; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.4); display: flex; flex-direction: column; transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+        .solar-service-card:hover { transform: translateY(-12px); box-shadow: 0 25px 50px rgba(255, 111, 0, 0.15); }
+
+        .card-neon-border-top { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--accent-orange); transform: scaleX(0.2); transform-origin: center; transition: transform 0.4s ease; }
+        .card-neon-border-top.highlight-yellow { background: var(--accent-yellow); }
+        .solar-service-card:hover .card-neon-border-top { transform: scaleX(1); }
+
+        .service-icon-frame { color: var(--accent-orange); background: rgba(255, 111, 0, 0.05); width: 80px; height: 80px; border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-bottom: 30px; border: 1px solid rgba(255, 111, 0, 0.1); transition: all 0.4s ease; }
+        .service-icon-frame.highlight-yellow { color: var(--accent-yellow); background: rgba(255, 179, 0, 0.05); border-color: rgba(255, 179, 0, 0.1); }
+        .solar-service-card:hover .service-icon-frame { background: var(--accent-orange); color: var(--bg-deep); box-shadow: 0 10px 25px rgba(255, 111, 0, 0.4); }
+        .solar-service-card:hover .service-icon-frame.highlight-yellow { background: var(--accent-yellow); color: var(--bg-deep); box-shadow: 0 10px 25px rgba(255, 179, 0, 0.4); }
+
+        .solar-service-card h3 { font-size: 1.5rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 15px; font-weight: 800; }
+        .solar-service-card p { color: var(--text-gray); font-size: 0.95rem; line-height: 1.7; margin-bottom: 30px; flex-grow: 1; }
+        .card-interactive-footer { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; }
+        .footer-arrow-link { font-size: 0.85rem; text-transform: uppercase; font-weight: 700; color: var(--text-gray); letter-spacing: 1px; }
+        .solar-service-card:hover .footer-arrow-link { color: var(--accent-yellow); }
+
+        /* --- WHY CHOOSE US SECTION --- */
+        .solar-why-section { padding: 120px 0; background-color: var(--bg-deep); position: relative; }
+        .why-structural-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: center; }
+        .why-mini-tag { color: var(--accent-yellow); text-transform: uppercase; letter-spacing: 3px; font-weight: 800; font-size: 0.85rem; display: block; }
+        .why-main-title { font-size: 3.2rem; color: var(--text-light); font-weight: 900; text-transform: uppercase; line-height: 1.1; margin-top: 15px; }
+        .why-main-title span { background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .why-lead-desc { color: var(--text-gray); margin-top: 25px; line-height: 1.8; font-size: 1.1rem; }
+        
+        .why-counter-row { display: flex; gap: 50px; margin-top: 50px; border-top: 1px solid var(--bg-card); padding-top: 40px; }
+        .counter-number { display: block; font-size: 3rem; font-weight: 900; background: linear-gradient(to right, #ffffff, var(--accent-yellow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .counter-label { display: block; color: var(--accent-orange); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; font-weight: 800; margin-top: 10px; }
+
+        .why-blueprint-container { display: flex; flex-direction: column; gap: 25px; }
+        .blueprint-card { display: flex; gap: 25px; background: rgba(31, 40, 51, 0.3); padding: 30px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.03); transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+        .blueprint-card:hover { background: rgba(31, 40, 51, 0.8); border-color: rgba(255, 111, 0, 0.2); transform: translateX(12px); box-shadow: -5px 10px 30px rgba(0, 0, 0, 0.5); }
+        .blueprint-card-info h3 { font-size: 1.25rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 8px; font-weight: 800; }
+        .blueprint-card:hover .blueprint-card-info h3 { color: var(--accent-yellow); }
+        .blueprint-card-info p { color: var(--text-gray); font-size: 0.9rem; line-height: 1.6; }
+
+        .radar-node-wrapper { position: relative; width: 24px; height: 24px; margin-top: 3px; flex-shrink: 0; }
+        .radar-core-node-orange, .radar-core-node-yellow { width: 10px; height: 10px; border-radius: 50%; position: absolute; top: 7px; left: 7px; z-index: 2; }
+        .radar-core-node-orange { background-color: var(--accent-orange); }
+        .radar-core-node-yellow { background-color: var(--accent-yellow); }
+        .radar-pulse-ring-orange, .radar-pulse-ring-yellow { width: 24px; height: 24px; border-radius: 50%; position: absolute; top: 0; left: 0; z-index: 1; }
+        .radar-pulse-ring-orange { border: 2px solid var(--accent-orange); animation: radar-pulse-timeline 2s infinite ease-out; }
+        .radar-pulse-ring-yellow { border: 2px solid var(--accent-yellow); animation: radar-pulse-timeline 2s infinite ease-out 0.5s; }
+
+        /* --- NEON REVIEWS SECTION --- */
+        .cosmic-reviews-section { padding: 120px 0; background-color: var(--bg-card); position: relative; }
+        .cosmic-header { text-align: center; margin-bottom: 70px; }
+        .cosmic-tag { color: var(--accent-yellow); text-transform: uppercase; letter-spacing: 3px; font-weight: 800; font-size: 0.85rem; }
+        .cosmic-title { font-size: 3rem; color: var(--text-light); font-weight: 900; text-transform: uppercase; margin-top: 10px; }
+        .cosmic-title span { color: var(--accent-orange); }
+        
+        .rating-g-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--bg-deep); padding: 8px 20px; border-radius: 50px; margin-top: 15px; font-size: 0.85rem; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .g-letter { color: #4285f4; font-weight: 900; }
+
+        .cosmic-reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .cosmic-card { position: relative; border-radius: 8px; background: var(--bg-deep); padding: 2px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.3); transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+        .cosmic-card:hover { transform: translateY(-8px); }
+        
+        .cosmic-glow-border { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, var(--accent-orange), transparent 40%); z-index: 1; transition: opacity 0.4s ease; }
+        .cosmic-glow-border.yellow-glow { background: linear-gradient(135deg, var(--accent-yellow), transparent 40%); }
+        .cosmic-card:hover .cosmic-glow-border { background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow)); }
+
+        .cosmic-card-inner { background: var(--bg-deep); padding: 40px 30px; border-radius: 6px; height: 100%; position: relative; z-index: 2; display: flex; flex-direction: column; }
+        .cosmic-stars { color: var(--accent-orange); font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 20px; }
+        .cosmic-stars.star-yellow { color: var(--accent-yellow); }
+        .cosmic-text { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; font-style: italic; margin-bottom: 30px; flex-grow: 1; }
+        
+        .cosmic-user { display: flex; align-items: center; gap: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; }
+        .cosmic-avatar { width: 40px; height: 40px; border-radius: 4px; background: rgba(255, 111, 0, 0.1); color: var(--accent-orange); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; border: 1px solid rgba(255, 111, 0, 0.2); }
+        .cosmic-avatar.avatar-yellow { background: rgba(255, 179, 0, 0.1); color: var(--accent-yellow); border-color: rgba(255, 179, 0, 0.2); }
+        .cosmic-user h4 { font-size: 0.95rem; color: var(--text-light); font-weight: 700; }
+        .cosmic-user span { display: block; color: var(--text-gray); font-size: 0.75rem; margin-top: 2px; }
+
+        /* --- CONTACT DIRECT CTA SECTION --- */
+        .solar-cta-section { padding: 100px 0; background-color: var(--bg-deep); }
+        .cta-glow-box { background-color: var(--bg-card); border-radius: 8px; padding: 70px 40px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.02); }
+        .cta-flare-line { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent-orange), var(--accent-yellow), var(--accent-orange)); background-size: 200% auto; animation: solar-flare-glow 4s linear infinite; }
+        .cta-content-wrapper { position: relative; z-index: 2; max-width: 750px; margin: 0 auto; }
+        .cta-mini-tag { color: var(--accent-yellow); text-transform: uppercase; letter-spacing: 3px; font-weight: 800; font-size: 0.85rem; display: block; margin-bottom: 15px; }
+        .cta-main-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--text-light); font-weight: 900; text-transform: uppercase; line-height: 1.1; }
+        .cta-main-title span { color: var(--accent-orange); }
+        .cta-description { color: var(--text-gray); font-size: 1.05rem; line-height: 1.7; margin: 25px auto 40px; max-width: 620px; }
+        
+        .cta-action-row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 35px; }
+        .cta-btn-phone { background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow)); color: var(--bg-deep); text-decoration: none; padding: 18px 40px; font-weight: 900; text-transform: uppercase; border-radius: 4px; letter-spacing: 1px; box-shadow: 0 4px 15px rgba(255, 111, 0, 0.3); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .cta-btn-email { background: rgba(255, 255, 255, 0.03); color: var(--text-light); text-decoration: none; padding: 18px 40px; font-weight: 700; text-transform: uppercase; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .cta-btn-phone:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 179, 0, 0.5); }
+        .cta-btn-email:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--accent-yellow); color: var(--accent-yellow); }
+        
+        .cta-office-location { display: inline-flex; align-items: center; gap: 8px; color: var(--text-gray); font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 25px; width: 100%; justify-content: center; }
+        .cta-office-location svg { color: var(--accent-yellow); }
+
+        /* --- ANIMATION CORE TIMELINES --- */
+        @keyframes floating-orange { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(-0.5deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        @keyframes floating-yellow { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(10px) rotate(0.5deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        @keyframes radar-pulse-timeline { 0% { transform: scale(0.2); opacity: 1; } 80% { transform: scale(1.4); opacity: 0; } 100% { transform: scale(1.4); opacity: 0; } }
+        @keyframes solar-flare-glow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* --- RESPONSIVE MEDIA REALIGNMENTS --- */
+        @media (max-width: 992px) {
+            .nav-menu { display: none; }
+            .about-flex-layout, .why-structural-grid { grid-template-columns: 1fr; flex-direction: column; gap: 60px; text-align: center; }
+            .about-graphic-side { width: 100%; height: 380px; }
+            .about-benefit-grid, .services-interactive-grid, .cosmic-reviews-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+            .blueprint-card:hover { transform: translateY(-5px); }
+        }
+        /* --- PREMIUM INTEGRATED FOOTER STYLES --- */
+.site-footer {
+    background-color: var(--bg-card);
+    padding: 80px 0 30px;
+    border-top: 2px solid rgba(255, 255, 255, 0.03);
+}
+
+.footer-grid-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+
+/* Identity Column Style Parameters */
+.footer-logo img {
+    height: 50px;
+    display: block;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+}
+
+.footer-brand-desc {
+    color: #cbd5e0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    max-width: 320px;
+}
+
+.footer-quick-cta {
+    margin-top: 25px;
+}
+
+.footer-quick-cta h4 {
+    color: var(--accent-yellow);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+.f-cta-link {
+    display: block;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.f-cta-link:hover {
+    color: var(--accent-orange);
+}
+
+/* Header Columns Utility */
+.footer-title-header {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.footer-title-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 35px;
+    height: 2px;
+    background-color: var(--accent-orange);
+}
+
+/* Navigation List Stack */
+.footer-nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-nav-links li {
+    margin-bottom: 12px;
+}
+
+.footer-nav-links a {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-nav-links a:hover {
+    color: var(--accent-yellow);
+    transform: translateX(5px);
+}
+
+/* Maps Frame Architecture Box */
+.google-map-wrapper {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    background: var(--bg-deep);
+}
+
+.google-map-wrapper iframe {
+    display: block;
+    filter: grayscale(0.2) contrast(1.1);
+}
+
+/* Bottom Infrastructure and Credits Bar */
+.footer-bottom-bar {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.copyright-text {
+    color: var(--text-gray);
+    font-size: 0.85rem;
+}
+
+.trg-credit-text {
+    color: var(--text-gray);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.trg-credit-text span {
+    color: var(--accent-yellow);
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive Structural Fluid Adjustments */
+@media (max-width: 992px) {
+    .footer-grid-layout {
+        grid-template-columns: 1fr;
+        gap: 60px;
+        text-align: center;
+    }
+    .footer-brand-desc {
+        max-width: 100%;
+    }
+    .footer-title-header::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .footer-column {
+        text-align: center;
+    }
+    .footer-bottom-bar {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="#" class="logo">
+                    <img src="https://mistersolarguy.com/wp-content/uploads/2026/03/new-logo-1920w.png" alt="Mister Solar Guy Logo">
+                </a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact" class="btn-header">Get Quote</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="solar-hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">Smart Energy Solutions</span>
+                <h1>Switch to Clean <br><span>Solar Power</span></h1>
+                <p>Empowering Saugerties with custom solar engineering, premium equipment, and surgical installation accuracy. Reduce your utility dependence today.</p>
+                <div class="hero-btn-group">
+                    <a href="tel:8456634679" class="btn-primary-solar">Call (845) 663-4679</a>
+                    <a href="mailto:roger@mistersolarguy.com" class="btn-secondary-solar">Email Roger</a>
+                </div>
+                <div class="hero-location-text">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align: middle; margin-right: 5px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    4 Skyline Drive Apt 15, Saugerties, NY 12477
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="solar-about-section">
+        <div class="container">
+            <div class="about-flex-layout">
+                <div class="about-graphic-side">
+                    <div class="animated-bg-layer orange-glow"></div>
+                    <div class="animated-bg-layer yellow-glow"></div>
+                    <img src="https://www.cpienergo.com/data/files/zari1.png" alt="Mister Solar Guy Engineering" class="main-about-img">
+                </div>
+                <div class="about-text-side">
+                    <span class="about-section-tag">Premium Solar Engineering</span>
+                    <h2 class="about-main-title">Powering Your Future <span>With Precision</span></h2>
+                    <p class="about-paragraph-lead">At Mister Solar Guy, we design energy systems that maximize performance and durability. Serving Saugerties with master-tier technical expertise.</p>
+                    <p class="about-paragraph-body">We transcend standard generic contracting. By tailoring clean energy architectures to your specific property footprint, we ensure seamless power independence and high-yield operational efficiency.</p>
+                    <div class="about-benefit-grid">
+                        <div class="benefit-micro-card">
+                            <div class="card-glow-edge"></div>
+                            <h4>Engineered Yield</h4>
+                            <p>High-efficiency array designs optimized for maximum solar absorption.</p>
+                        </div>
+                        <div class="benefit-micro-card">
+                            <div class="card-glow-edge"></div>
+                            <h4>Clean Execution</h4>
+                            <p>No shortcuts. Perfect wiring, elite framing, and robust waterproofing.</p>
+                        </div>
+                    </div>
+                    <a href="tel:8456634679" class="about-cta-action">Learn Our Process</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="solar-services-section">
+        <div class="container">
+            <div class="services-headline-panel">
+                <span class="services-mini-tag">Engineered Architectures</span>
+                <h2 class="services-main-title">Core Energy <span>Capabilities</span></h2>
+                <p class="services-sub-lead">Surgical grid infrastructure configurations optimized for absolute power independence and sustained clean energy performance.</p>
+            </div>
+            <div class="services-interactive-grid">
+                <div class="solar-service-card">
+                    <div class="card-neon-border-top"></div>
+                    <div class="service-icon-frame">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 16H5v-4h6v4zm0-6H5V9h6v4zm0-6H5V5h6v4zm8 12h-6v-4h6v4zm0-6h-6V9h6v4zm0-6h-6V5h6v4z"/></svg>
+                    </div>
+                    <h3>Solar Panels</h3>
+                    <p>High-tier photovoltaic module integration engineered for maximum performance, multi-angle yield efficiency, and structural durability.</p>
+                    <div class="card-interactive-footer"><span class="footer-arrow-link">See How It Works ➔</span></div>
+                </div>
+                <div class="solar-service-card">
+                    <div class="card-neon-border-top highlight-yellow"></div>
+                    <div class="service-icon-frame highlight-yellow">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M16.67 4H15V2H9v2H7.33C6.6 4 6 4.6 6 5.33v15.33C6 21.4 6.6 22 7.33 22h9.33c.74 0 1.34-.6 1.34-1.33V5.33C18 4.6 17.4 4 16.67 4zM15 11h-2v2h-2v-2H9V9h2V7h2v2h2v2z"/></svg>
+                    </div>
+                    <h3>Battery Storage</h3>
+                    <p>Advanced backup architecture setup ensuring continuous power supply during grid disruptions and maximizing peak-shaving utility savings.</p>
+                    <div class="card-interactive-footer"><span class="footer-arrow-link">See How It Works ➔</span></div>
+                </div>
+                <div class="solar-service-card">
+                    <div class="card-neon-border-top"></div>
+                    <div class="service-icon-frame">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M19 10h-1V7c0-1.1-.9-2-2-2h-3V3c0-1.1-.9-2-2-2H7C5.9 1 5 1.9 5 3v14c0 1.1.9 2 2 2h4v2c0 1.1.9 2 2 2h3c1.1 0 2-.9 2-2v-3h1c1.1 0 2-.9 2-2v-4c0-1.1-.9-2-2-2zm-8 5H7V5h4v10zm6 3h-2v-3h2v3zm0-5h-2V8h2v5z"/></svg>
+                    </div>
+                    <h3>EV Charging</h3>
+                    <p>Dedicated high-speed level 2 smart charger stations natively wired directly into your solar panel array for 100% clean automotive fuel.</p>
+                    <div class="card-interactive-footer"><span class="footer-arrow-link">See How It Works ➔</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-choose-us" class="solar-why-section">
+        <div class="container">
+            <div class="why-structural-grid">
+                <div class="why-narrative-panel">
+                    <span class="why-mini-tag">Master Tier Standards</span>
+                    <h2 class="why-main-title">Uncompromising <br><span>Solar Engineering</span></h2>
+                    <p class="why-lead-desc">We eliminate structural guesswork. Our systems are built with mathematical precision, premium tier-1 architecture, and absolute operational transparency.</p>
+                    <div class="why-counter-row">
+                        <div class="counter-box"><span class="counter-number">100%</span><span class="counter-label">Custom Layouts</span></div>
+                        <div class="counter-box"><span class="counter-number">Zero</span><span class="counter-label">Subcontracting</span></div>
+                    </div>
+                </div>
+                <div class="why-blueprint-container">
+                    <div class="blueprint-card">
+                        <div class="radar-node-wrapper"><div class="radar-pulse-ring-orange"></div><div class="radar-core-node-orange"></div></div>
+                        <div class="blueprint-card-info">
+                            <h3>Surgical Panel Alignment</h3>
+                            <p>We analyze historical solar path matrix lines to lock in exact structural pitch and true-south tracking azimuth configurations.</p>
+                        </div>
+                    </div>
+                    <div class="blueprint-card">
+                        <div class="radar-node-wrapper"><div class="radar-pulse-ring-yellow"></div><div class="radar-core-node-yellow"></div></div>
+                        <div class="blueprint-card-info">
+                            <h3>Elite Conduit Engineering</h3>
+                            <p>No messy exterior wiring. We treat every line like artwork—clean, hidden runs inside robust weather-sealed steel armor containment.</p>
+                        </div>
+                    </div>
+                    <div class="blueprint-card">
+                        <div class="radar-node-wrapper"><div class="radar-pulse-ring-orange"></div><div class="radar-core-node-orange"></div></div>
+                        <div class="blueprint-card-info">
+                            <h3>Saugerties Local Mastery</h3>
+                            <p>Engineered explicitly for New York structural snow load regulations and localized utility net-metering structures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="cosmic-reviews-section">
+        <div class="container">
+            <div class="cosmic-header">
+                <span class="cosmic-tag">100% Verified Response</span>
+                <h2 class="cosmic-title">Client <span>Testimonials</span></h2>
+                <div class="rating-g-pill"><span class="g-letter">G</span> Rated 5.0 / 5.0 Stars</div>
+            </div>
+            <div class="cosmic-reviews-grid">
+                <div class="cosmic-card">
+                    <div class="cosmic-glow-border"></div>
+                    <div class="cosmic-card-inner">
+                        <div class="cosmic-stars">★★★★★</div>
+                        <p class="cosmic-text">"Roger is an absolute professional. He analyzed our roof trajectory and engineered a clean, high-yield system. The battery backup has been running flawlessly during utility line cuts."</p>
+                        <div class="cosmic-user"><div class="cosmic-avatar">MT</div><div><h4>Mark Thompson</h4><span>Saugerties Homeowner</span></div></div>
+                    </div>
+                </div>
+                <div class="cosmic-card">
+                    <div class="cosmic-glow-border yellow-glow"></div>
+                    <div class="cosmic-card-inner">
+                        <div class="cosmic-stars star-yellow">★★★★★</div>
+                        <p class="cosmic-text">"Exceptional work on our EV charging station setup. The conduit wiring is completely hidden and runs in perfectly sealed armor protection. Truly surgical installation accuracy from start to finish."</p>
+                        <div class="cosmic-user"><div class="cosmic-avatar avatar-yellow">SJ</div><div><h4>Sarah Jenkins</h4><span>Verified Client</span></div></div>
+                    </div>
+                </div>
+                <div class="cosmic-card">
+                    <div class="cosmic-glow-border"></div>
+                    <div class="cosmic-card-inner">
+                        <div class="cosmic-stars">★★★★★</div>
+                        <p class="cosmic-text">"Zero sales pressure, just honest expert advice. Roger spent time explaining how the net-metering works for Saugerties homes. The panels look premium and our electric bill dropped dramatically."</p>
+                        <div class="cosmic-user"><div class="cosmic-avatar">DK</div><div><h4>David K.</h4><span>Local Guide</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="solar-cta-section">
+        <div class="container">
+            <div class="cta-glow-box">
+                <div class="cta-flare-line"></div>
+                <div class="cta-content-wrapper">
+                    <span class="cta-mini-tag">Ready to Switch?</span>
+                    <h2 class="cta-main-title">Start Saving On Your <br><span>Utility Bills Today</span></h2>
+                    <p class="cta-description">Contact Roger directly to lock in a free energy assessment. No high-pressure sales—just honest, expert solar advice for your Saugerties home.</p>
+                    <div class="cta-action-row">
+                        <a href="tel:8456634679" class="cta-btn-phone">Call (845) 663-4679</a>
+                        <a href="mailto:roger@mistersolarguy.com" class="cta-btn-email">Email Roger</a>
+                    </div>
+                    <div class="cta-office-location">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        <span>4 Skyline Drive Apt 15, Saugerties, NY 12477</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid-layout">
+            
+            <div class="footer-column branding-cta-panel">
+                <a href="#" class="footer-logo">
+                    <img src="https://mistersolarguy.com/wp-content/uploads/2026/03/new-logo-1920w.png" alt="Mister Solar Guy Logo">
+                </a>
+                <p class="footer-brand-desc">Surgical clean energy configurations engineered for maximum power performance and localized utility offset.</p>
+                
+                <div class="footer-quick-cta">
+                    <h4>Direct Connection</h4>
+                    <a href="tel:8456634679" class="f-cta-link">📞 (845) 663-4679</a>
+                    <a href="mailto:roger@mistersolarguy.com" class="f-cta-link">✉️ roger@mistersolarguy.com</a>
+                </div>
+            </div>
+
+            <div class="footer-column links-panel">
+                <h3 class="footer-title-header">Navigation</h3>
+                <ul class="footer-nav-links">
+                    <li><a href="#">Home Base</a></li>
+                    <li><a href="#about">About Engineering</a></li>
+                    <li><a href="#services">Our Capabilities</a></li>
+                    <li><a href="#why-choose-us">Why Choose Us</a></li>
+                    <li><a href="#reviews">Verified Feedback</a></li>
+                    <li><a href="#contact">Contact Infrastructure</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column map-panel">
+                <h3 class="footer-title-header">Operational Hub</h3>
+                <div class="google-map-wrapper">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3019892.3397608725!2d-76.08755894999999!3d42.340101049999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6e1975a63a25c7a9%3A0x2cf6022b00d79fd0!2sMister%20Solar%20Guy!5e0!3m2!1sen!2s!4v1779748412651!5m2!1sen!2s" 
+                        width="100%" 
+                        height="180" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom-bar">
+            <p class="copyright-text">© 2026 Mister Solar Guy. All Rights Reserved.</p>
+            <p class="trg-credit-text">Designed and Developed by <span>TRG</span></p>
+        </div>
+    </div>
+</footer>
